@@ -1,0 +1,10 @@
+pandas
+numpy
+SQLAlchemy
+azure-identity
+azure-keyvault-secrets
+Flask
+lifelines
+scipy
+psycopg2-binary
+openpyxl

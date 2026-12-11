@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Component Failure Forecasting Dashboard</title>
+    <!-- Fixed stylesheet link using proper Flask url_for syntax -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- FIXED: Added valid Chart.js v4 CDN script tag -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="header">
+        <span>
+            Component Failure Forecasting Dashboard
+        </span>
+        <button
+            class="logout-btn"
+            onclick="logoutUser()">
+            Logout
+        </button>
+    </div>
+
+    <div class="dashboard-container">
+
+    <!-- LEFT SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h3>Filters</h3>
+
+        <label>Region</label>
+        <select id="region"></select>
+
+        <label>Country</label>
+        <select id="country"></select>
+
+        <label>Year</label>
+        <select id="year"></select>
+
+        <label>Farm</label>
+        <select id="farm"></select>
+
+        <label>Component</label>
+        <select id="component"></select>
+
+        <label>Sub Component</label>
+        <select id="subcomponent"></select>
+
+        <button id="analyzeBtn">
+            Analyze
+        </button>
+
+        <button id="generateDatasetBtn">
+            Generate Dataset
+        </button>
+
+        <button id="runWeibullBtn">
+            Run Weibull
+        </button>
+
+    </div>
+
+    <!-- RIGHT CONTENT -->
+
+    <div class="content">
+
+        <div class="stats-container">
+
+            <div class="card">
+                <div class="card-title">Population</div>
+                <div class="card-value" id="population">0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Failures</div>
+                <div class="card-value" id="failures">0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Censored</div>
+                <div class="card-value" id="censored">0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Beta</div>
+                <div class="card-value" id="beta">0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Eta</div>
+                <div class="card-value" id="eta">0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Mean</div>
+                <div class="card-value" id="mean">0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Median</div>
+                <div class="card-value" id="median">0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Std Dev</div>
+                <div class="card-value" id="stddev">0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">IQR</div>
+                <div class="card-value" id="iqr">0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Correlation</div>
+                <div class="card-value" id="correlation">0</div>
+            </div>
+
+        </div>
+
+
+        <div class="chart-container">
+
+            <h3>
+                Forecasted Failures by Year
+            </h3>
+
+            <canvas id="forecastFailureChart"></canvas>
+
+        </div>
+
+        
+        <div class="charts-row">
+
+            <div class="chart-card">
+                <canvas id="survivalChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <canvas id="cfpChart"></canvas>
+            </div>
+
+        </div>
+
+        <div class="table-container">
+
+            <h3>
+                20 Year Forecast
+            </h3>
+
+            <table id="forecastTable">
+
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Population Start</th>
+                        <th>CFP</th>
+                        <th>Failure Rate</th>
+                        <th>Expected Failures</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+    <!-- Fixed dashboard JS script tag using proper Flask url_for syntax -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script>
+    function logoutUser() {
+        window.location.href = "/logout";
+    }
+    </script>
+</body>
+</html>
